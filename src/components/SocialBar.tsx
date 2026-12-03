@@ -27,35 +27,35 @@ export default function SocialBar() {
 
   return (
     <div className="fixed left-6 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col gap-6">
-      <div className="w-px h-20 bg-gradient-to-b from-transparent to-black/10 dark:to-white/10 mx-auto" />
+      <div className="w-px h-20 bg-gradient-to-b from-transparent to-black/20 dark:to-white/10 mx-auto" />
       {socials.map((social, i) => (
         <motion.a
           key={i}
           href={social.href}
           target="_blank"
           rel="noopener noreferrer"
-          whileHover={{ x: 5, color: '#27CCE0' }}
+          whileHover={{ x: 5, color: '#0891B2' }}
           whileTap={{ scale: 0.9 }}
-          className="text-zinc-600 dark:text-zinc-500 transition-colors relative group"
+          className="text-zinc-700 dark:text-zinc-500 transition-colors relative group"
         >
           <social.icon className="w-5 h-5" />
-          <span className="absolute left-full ml-4 top-1/2 -translate-y-1/2 text-[8px] uppercase tracking-widest text-[#27CCE0] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap bg-white/90 dark:bg-black/80 px-2 py-1 rounded backdrop-blur-sm border border-black/5 dark:border-[#27CCE0]/20 shadow-lg dark:shadow-none">
+          <span className="absolute left-full ml-4 top-1/2 -translate-y-1/2 text-[8px] uppercase tracking-widest text-[#0E7490] dark:text-[#27CCE0] font-semibold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap bg-white/95 dark:bg-black/80 px-2 py-1 rounded backdrop-blur-sm border border-black/10 dark:border-[#27CCE0]/20 shadow-lg dark:shadow-none">
             {social.label}
           </span>
         </motion.a>
       ))}
       <motion.button
         onClick={handleShare}
-        whileHover={{ x: 5, color: '#27CCE0' }}
+        whileHover={{ x: 5, color: '#0891B2' }}
         whileTap={{ scale: 0.9 }}
-        className="text-zinc-600 dark:text-zinc-500 transition-colors relative group"
+        className="text-zinc-700 dark:text-zinc-500 transition-colors relative group cursor-pointer"
       >
         <Share2 className="w-5 h-5" />
-        <span className="absolute left-full ml-4 top-1/2 -translate-y-1/2 text-[8px] uppercase tracking-widest text-[#27CCE0] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap bg-white/90 dark:bg-black/80 px-2 py-1 rounded backdrop-blur-sm border border-black/5 dark:border-[#27CCE0]/20 shadow-lg dark:shadow-none">
+        <span className="absolute left-full ml-4 top-1/2 -translate-y-1/2 text-[8px] uppercase tracking-widest text-[#0E7490] dark:text-[#27CCE0] font-semibold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap bg-white/95 dark:bg-black/80 px-2 py-1 rounded backdrop-blur-sm border border-black/10 dark:border-[#27CCE0]/20 shadow-lg dark:shadow-none">
           Share
         </span>
       </motion.button>
-      <div className="w-px h-20 bg-gradient-to-t from-transparent to-black/10 dark:to-white/10 mx-auto" />
+      <div className="w-px h-20 bg-gradient-to-t from-transparent to-black/20 dark:to-white/10 mx-auto" />
     </div>
   );
 }

@@ -22,17 +22,17 @@ export default function Portfolio() {
   };
 
   return (
-    <section id="work" className="py-32 bg-white dark:bg-[#050505] transition-colors duration-300">
-      <div className="container mx-auto px-6">
+    <section id="work" className="py-24 md:py-32 bg-white dark:bg-[#050505] transition-colors duration-300">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 xl:px-20">
         <div className="flex flex-col lg:flex-row justify-between lg:items-end mb-16 gap-8">
           <div className="max-w-2xl">
             <motion.p 
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="text-[#27CCE0] text-[10px] uppercase tracking-[0.4em] mb-4 font-semibold"
+              className="text-[#0E7490] dark:text-[#27CCE0] text-[10px] uppercase tracking-[0.4em] mb-4 font-semibold"
             >
-              Selected Portfolio
+              Proven Results &amp; Craft
             </motion.p>
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
@@ -40,7 +40,7 @@ export default function Portfolio() {
               viewport={{ once: true }}
               className="text-4xl md:text-7xl font-bold tracking-tighter text-black dark:text-white"
             >
-              LATEST <span className="text-zinc-400 dark:text-zinc-600">WORK</span>
+              FEATURED <span className="text-zinc-500 dark:text-zinc-600">WORK</span>
             </motion.h2>
           </div>
 
@@ -56,12 +56,12 @@ export default function Portfolio() {
                   className={`px-4 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 flex items-center gap-2 cursor-pointer ${
                     isActive
                       ? 'bg-[#27CCE0] text-black shadow-lg shadow-[#27CCE0]/20 font-bold scale-105'
-                      : 'bg-zinc-100 dark:bg-zinc-900/60 text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-black/5 dark:border-white/5'
+                      : 'bg-zinc-100 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-400 hover:text-black dark:hover:text-white hover:bg-zinc-200 dark:hover:bg-zinc-800 border border-black/10 dark:border-white/5'
                   }`}
                 >
                   <span>{cat}</span>
                   <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${
-                    isActive ? 'bg-black/20 text-black font-bold' : 'bg-black/5 dark:bg-white/10 text-zinc-500 dark:text-zinc-400'
+                    isActive ? 'bg-black/20 text-black font-bold' : 'bg-black/10 dark:bg-white/10 text-zinc-700 dark:text-zinc-400'
                   }`}>
                     {count}
                   </span>
@@ -125,8 +125,8 @@ export default function Portfolio() {
                   )}
                 </div>
                 
-                <div className="mt-6">
-                  <h3 className="text-xl font-bold text-black dark:text-white group-hover:text-[#27CCE0] transition-colors tracking-tight">{project.title}</h3>
+                <div className="mt-5">
+                  <h3 className="text-xl font-bold text-black dark:text-white group-hover:text-[#0891B2] dark:group-hover:text-[#27CCE0] transition-colors tracking-tight">{project.title}</h3>
                 </div>
               </motion.div>
             ))}

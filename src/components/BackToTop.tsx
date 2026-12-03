@@ -36,7 +36,7 @@ export default function BackToTop() {
           whileHover={{ scale: 1.1, backgroundColor: '#27CCE0', color: '#000000' }}
           whileTap={{ scale: 0.9 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-[90] w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-black/10 dark:border-white/10 flex items-center justify-center text-[#27CCE0] shadow-2xl backdrop-blur-md transition-colors"
+          className="fixed bottom-8 right-8 z-[90] w-12 h-12 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-black/15 dark:border-white/10 flex items-center justify-center text-[#0E7490] dark:text-[#27CCE0] shadow-2xl backdrop-blur-md transition-colors cursor-pointer"
           aria-label="Back to top"
         >
           <ArrowUp className="w-5 h-5" />

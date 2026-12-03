@@ -1,13 +1,13 @@
 import { motion } from 'motion/react';
 
 const words = [
-  'GRAPHIC DESIGN',
+  'CONVERSION DESIGN',
+  'BRAND AUTHORITY',
+  'AI AD CREATIVE',
   'VISUAL IDENTITY',
-  'AI CONTENT',
-  'BRANDING',
-  'CREATIVE DIRECTION',
-  'DIGITAL ART',
-  'CONCEPT ART',
+  'MOTION ADS',
+  'ART DIRECTION',
+  'HIGH-ROI DESIGN',
 ];
 
 export default function Marquee() {
@@ -29,10 +29,6 @@ export default function Marquee() {
           {words.concat(words).map((word, i) => (
             <div key={i} className="flex items-center gap-20">
               <span className="text-6xl md:text-8xl font-black tracking-tighter text-transparent font-display" style={{ WebkitTextStroke: '1px var(--stroke-color)' }}>
-                <style dangerouslySetInnerHTML={{ __html: `
-                  :root { --stroke-color: rgba(0,0,0,0.1); }
-                  .dark { --stroke-color: rgba(255,255,255,0.1); }
-                `}} />
                 {word}
               </span>
               <div className="w-4 h-4 rounded-full bg-[#27CCE0]" />
