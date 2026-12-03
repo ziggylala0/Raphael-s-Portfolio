@@ -54,7 +54,7 @@ export default function FAQ() {
               className="inline-flex items-center gap-2 text-[#0E7490] dark:text-[#27CCE0] text-[10px] uppercase tracking-[0.4em] mb-4 font-semibold"
             >
               <HelpCircle className="w-3.5 h-3.5" />
-              <span>Clarity Before We Start</span>
+              <span>FAQ</span>
             </motion.div>
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
@@ -73,7 +73,7 @@ export default function FAQ() {
             transition={{ delay: 0.1 }}
             className="mt-4 md:mt-0 text-sm md:text-base text-zinc-700 dark:text-zinc-300 max-w-md font-normal dark:font-light leading-relaxed"
           >
-            Clear answers on turnaround, creative strategy, deliverables, and how we take your brand from brief to high-converting launch.
+            Straightforward answers on timelines, deliverables, pricing, and how we work together.
           </motion.p>
         </div>
 
@@ -254,9 +254,9 @@ export default function FAQ() {
               <Sparkles className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-black dark:text-white">Ready to turn attention into results?</h3>
+              <h3 className="text-lg font-bold text-black dark:text-white">Have a project in mind?</h3>
               <p className="text-xs md:text-sm text-zinc-700 dark:text-zinc-300 font-normal dark:font-light mt-1">
-                Message me directly on WhatsApp for fast quotes, availability, and tailored creative direction.
+                Send me a message on WhatsApp for availability, pricing, and next steps.
               </p>
             </div>
           </div>

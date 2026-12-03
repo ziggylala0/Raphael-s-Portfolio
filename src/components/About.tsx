@@ -26,24 +26,24 @@ export default function About() {
               whileInView={{ opacity: 1, x: 0 }}
               className="text-[#0E7490] dark:text-[#27CCE0] text-[10px] uppercase tracking-[0.4em] mb-4 font-semibold"
             >
-              Strategy Meets Execution
+              About Me
             </motion.p>
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tighter text-black dark:text-white mb-8 leading-[0.95]"
             >
-              DESIGN BUILT <br /> <span className="text-zinc-500 dark:text-zinc-600">TO</span> CONVERT
+              BUILT TO <br /> <span className="text-zinc-500 dark:text-zinc-600">GROW YOUR</span> BRAND
             </motion.h2>
             <div className="space-y-6 text-zinc-700 dark:text-zinc-300 text-base md:text-lg font-normal dark:font-light leading-relaxed">
               <p>
-                I’m Raphael Adamu—a designer and AI content creator focused on one outcome: making your brand impossible to ignore and effortless to buy from.
+                I’m Raphael Adamu, a brand and digital designer focused on creating work that looks sharp and brings in real clients.
               </p>
               <p>
-                Great visuals aren’t decoration; they’re a growth lever. By pairing conversion psychology with sharp graphic design and next-gen AI production, I craft brand assets that earn credibility in seconds and drive measurable action.
+                Good design does more than look clean on a screen. Every layout, ad reel, and visual identity I produce is structured to build trust quickly and guide your audience toward taking action.
               </p>
               <p>
-                From scroll-stopping motion ads and high-converting web experiences to cohesive brand identities, every deliverable is built to sharpen your positioning and maximize return on attention.
+                Whether I’m shaping a brand from scratch, cutting a promotional video ad, or designing a landing page, I combine hands-on craft with modern creative tools to deliver practical work that sells.
               </p>
             </div>
             
@@ -52,13 +52,13 @@ export default function About() {
                 <p className="text-black dark:text-white text-3xl font-bold font-display">
                   <CountUp end={100} suffix="%" duration={1600} />
                 </p>
-                <p className="text-[10px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400 font-medium mt-1">Conversion-Led Craft</p>
+                <p className="text-[10px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400 font-medium mt-1">Custom Client Work</p>
               </div>
               <div>
                 <p className="text-black dark:text-white text-3xl font-bold font-display">
                   <CountUp end={2026} duration={1800} />
                 </p>
-                <p className="text-[10px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400 font-medium mt-1">AI-First Creative Stack</p>
+                <p className="text-[10px] uppercase tracking-widest text-zinc-600 dark:text-zinc-400 font-medium mt-1">Modern Design Workflow</p>
               </div>
             </div>
           </div>

@@ -64,7 +64,7 @@ export default function Hero() {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0891B2]/10 dark:bg-[#27CCE0]/10 border border-[#0891B2]/25 dark:border-[#27CCE0]/20 mb-8"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#0E7490] dark:text-[#27CCE0]" />
-            <span className="text-[10px] uppercase tracking-[0.3em] text-[#0E7490] dark:text-[#27CCE0] font-semibold">Available for Select Projects</span>
+            <span className="text-[10px] uppercase tracking-[0.3em] text-[#0E7490] dark:text-[#27CCE0] font-semibold">Available for Client Projects</span>
           </motion.div>
 
           <motion.h1 
@@ -73,9 +73,9 @@ export default function Hero() {
             transition={{ duration: 1, delay: 0.2 }}
             className="text-4xl sm:text-6xl md:text-8xl font-bold tracking-tighter text-black dark:text-white mb-6 md:mb-8 leading-[1.05] md:leading-[0.92]"
           >
-            DESIGNS THAT <br /> 
-            <span className="text-zinc-600 dark:text-zinc-500">CAPTURE &amp;</span> 
-            <span className="text-[#0891B2] dark:text-[#27CCE0]"> CONVERT</span>
+            DESIGN THAT <br /> 
+            <span className="text-zinc-600 dark:text-zinc-500">CAPTURES &amp;</span> 
+            <span className="text-[#0891B2] dark:text-[#27CCE0]"> CONVERTS</span>
           </motion.h1>
 
           <motion.p
@@ -84,7 +84,7 @@ export default function Hero() {
             transition={{ duration: 1, delay: 0.4 }}
             className="max-w-2xl mx-auto text-zinc-700 dark:text-zinc-300 text-base md:text-xl font-normal dark:font-light leading-relaxed mb-10 md:mb-12"
           >
-            I’m Raphael Adamu. I blend conversion-driven design, scroll-stopping motion ads, and AI visual production to help ambitious brands earn instant trust and turn attention into revenue.
+            I’m Raphael Adamu. I help brands grow through sharp visual design, video ads, and high-converting websites built to turn viewers into paying customers.
           </motion.p>
 
           <motion.div
@@ -98,7 +98,7 @@ export default function Hero() {
               whileTap={{ scale: 0.95 }}
               className="group px-8 py-4 bg-black dark:bg-white text-white dark:text-black rounded-full text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#27CCE0] hover:text-black transition-all duration-300 flex items-center gap-2"
             >
-              View Proven Work
+              See My Work
               <ArrowDownRight className="w-4 h-4 transition-transform group-hover:rotate-45" />
             </motion.a>
             <motion.a 

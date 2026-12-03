@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { projects } from '../data';
-import { ArrowUpRight, Play, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Play, Sparkles, Globe } from 'lucide-react';
 import { Project } from '../types';
 import Lightbox from './Lightbox';
 
@@ -32,7 +32,7 @@ export default function Portfolio() {
               viewport={{ once: true }}
               className="text-[#0E7490] dark:text-[#27CCE0] text-[10px] uppercase tracking-[0.4em] mb-4 font-semibold"
             >
-              Proven Results &amp; Craft
+              Selected Work
             </motion.p>
             <motion.h2 
               initial={{ opacity: 0, y: 20 }}
@@ -40,7 +40,7 @@ export default function Portfolio() {
               viewport={{ once: true }}
               className="text-4xl md:text-7xl font-bold tracking-tighter text-black dark:text-white"
             >
-              FEATURED <span className="text-zinc-500 dark:text-zinc-600">WORK</span>
+              RECENT <span className="text-zinc-500 dark:text-zinc-600">PROJECTS</span>
             </motion.h2>
           </div>
 
@@ -71,18 +71,18 @@ export default function Portfolio() {
           </div>
         </div>
 
-        <motion.div layout className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => (
+            {filteredProjects.map((project) => (
               <motion.div
                 layout
                 key={project.id}
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
+                exit={{ opacity: 0, scale: 0.96 }}
                 whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.35, ease: "easeOut" }}
-                className="group relative cursor-pointer"
+                transition={{ duration: 0.3, ease: "easeOut" }}
+                className="group relative cursor-pointer flex flex-col"
                 onClick={() => {
                   if (project.externalUrl) {
                     window.open(project.externalUrl, '_blank', 'noopener,noreferrer');
@@ -91,42 +91,91 @@ export default function Portfolio() {
                   }
                 }}
               >
-                <div className="relative aspect-[9/16] overflow-hidden rounded-2xl bg-zinc-100 dark:bg-zinc-900 shadow-xl dark:shadow-none">
-                  <img 
-                    src={project.imageUrl} 
-                    alt={project.title} 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    referrerPolicy="no-referrer"
-                    onError={(e) => {
-                      (e.target as HTMLImageElement).src = `https://images.unsplash.com/photo-${1600000000000 + parseInt(project.id)}?q=80&w=2564&auto=format&fit=crop`;
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <div className="w-16 h-16 rounded-full bg-[#27CCE0] flex items-center justify-center text-black shadow-2xl transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                      {project.type === 'video' ? (
-                        <Play className="w-6 h-6 fill-black" />
-                      ) : (
-                        <ArrowUpRight className="w-6 h-6" />
+                <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-black/10 dark:border-white/10 shadow-sm dark:shadow-none">
+                  {project.externalUrl && !project.imageUrl ? (
+                    <div className="w-full h-full flex flex-col justify-between p-5 bg-zinc-50 dark:bg-zinc-950 text-left">
+                      {/* Clean Browser Header */}
+                      <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
+                        <div className="flex items-center gap-1.5">
+                          <span className="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                          <span className="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                          <span className="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                        </div>
+                        <span className="text-[9px] font-mono text-zinc-500 dark:text-zinc-400 truncate max-w-[140px]">
+                          deaccrue-homes
+                        </span>
+                      </div>
+
+                      {/* Real Architectural Card Layout */}
+                      <div className="my-auto py-4">
+                        <p className="text-[9px] uppercase tracking-[0.28em] text-[#0E7490] dark:text-[#27CCE0] font-semibold mb-2">
+                          Live Website
+                        </p>
+                        <h4 className="text-2xl font-bold tracking-tight text-black dark:text-white leading-tight mb-3">
+                          DEACCRUE<br />HOMES
+                        </h4>
+                        <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                          Real estate platform built for property listings and direct buyer inquiries.
+                        </p>
+                      </div>
+
+                      {/* Bottom Link Bar */}
+                      <div className="pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[10px] uppercase tracking-widest font-semibold text-black dark:text-white group-hover:text-[#0E7490] dark:group-hover:text-[#27CCE0] transition-colors">
+                        <span className="flex items-center gap-1.5">
+                          <Globe className="w-3.5 h-3.5" />
+                          Visit Site
+                        </span>
+                        <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </div>
+                    </div>
+                  ) : (
+                    <>
+                      <img 
+                        src={project.imageUrl} 
+                        alt={project.title} 
+                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        referrerPolicy="no-referrer"
+                      />
+                      <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                        <div className="w-12 h-12 rounded-full bg-white text-black flex items-center justify-center shadow-xl transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                          {project.type === 'video' ? (
+                            <Play className="w-5 h-5 fill-black ml-0.5" />
+                          ) : (
+                            <ArrowUpRight className="w-5 h-5" />
+                          )}
+                        </div>
+                      </div>
+                      {project.type === 'video' && (
+                        <div className="absolute bottom-3 right-3">
+                          <span className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-sm text-[9px] uppercase tracking-wider text-white flex items-center gap-1.5 font-semibold">
+                            <Play className="w-2.5 h-2.5 fill-white text-white" />
+                            <span>Reel</span>
+                          </span>
+                        </div>
                       )}
-                    </div>
-                  </div>
-                  <div className="absolute top-4 left-4">
-                    <span className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[8px] uppercase tracking-widest text-[#27CCE0] border border-[#27CCE0]/20 font-medium">
-                      {project.category}
-                    </span>
-                  </div>
-                  {project.type === 'video' && (
-                    <div className="absolute top-4 right-4">
-                      <span className="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-[9px] uppercase tracking-wider text-white border border-white/20 flex items-center gap-1.5 font-semibold">
-                        <Play className="w-2.5 h-2.5 fill-[#27CCE0] text-[#27CCE0]" />
-                        <span>Video</span>
-                      </span>
-                    </div>
+                    </>
                   )}
                 </div>
                 
-                <div className="mt-5">
-                  <h3 className="text-xl font-bold text-black dark:text-white group-hover:text-[#0891B2] dark:group-hover:text-[#27CCE0] transition-colors tracking-tight">{project.title}</h3>
+                <div className="mt-4 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] uppercase tracking-[0.25em] text-[#0E7490] dark:text-[#27CCE0] font-semibold">
+                      {project.category}
+                    </span>
+                    {project.externalUrl && (
+                      <span className="text-[10px] uppercase tracking-widest text-zinc-500 dark:text-zinc-400 font-medium">
+                        Live Link
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="text-lg font-bold text-black dark:text-white group-hover:text-[#0891B2] dark:group-hover:text-[#27CCE0] transition-colors tracking-tight">
+                    {project.title}
+                  </h3>
+                  {project.description && (
+                    <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-2">
+                      {project.description}
+                    </p>
+                  )}
                 </div>
               </motion.div>
             ))}

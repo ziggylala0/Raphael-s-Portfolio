@@ -3,23 +3,23 @@ import { Brain, Palette, Sparkles, ArrowRight } from 'lucide-react';
 
 const services = [
   {
-    title: 'AI Content & Ad Production',
-    description: 'Thumb-stopping AI visuals, campaign concepts, and product imagery engineered to lower acquisition costs and command attention in crowded feeds.',
-    cta: 'Launch a Campaign',
+    title: 'Ad Creative & Visuals',
+    description: 'Product visuals, campaign graphics, and social ad creative designed to hold attention and bring in qualified leads.',
+    cta: 'Discuss a Campaign',
     icon: Brain,
     isAccent: true
   },
   {
-    title: 'Brand Identity & Design',
-    description: 'Authority-building visual systems, luxury branding, and high-clarity marketing assets that position your business as the obvious category leader.',
-    cta: 'Elevate Your Brand',
+    title: 'Brand & Graphic Design',
+    description: 'Logos, flyers, packaging, and cohesive visual systems that give your business a credible, consistent presence.',
+    cta: 'Start a Brand Project',
     icon: Palette,
     isAccent: false
   },
   {
-    title: 'Conversion Art Direction',
-    description: 'End-to-end visual storytelling, motion ads, and high-converting web experiences designed to guide prospects from first click to checkout.',
-    cta: 'Book Direction',
+    title: 'Web & Motion Design',
+    description: 'Landing pages and short-form video ads structured to explain your offer clearly and turn visitors into inquiries.',
+    cta: 'Book a Project',
     icon: Sparkles,
     isAccent: true
   }
@@ -38,14 +38,14 @@ export default function Services() {
             whileInView={{ opacity: 1, x: 0 }}
             className="text-[#0E7490] dark:text-[#27CCE0] text-[10px] uppercase tracking-[0.4em] mb-4 font-semibold"
           >
-            How I Help You Grow
+            Services
           </motion.p>
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             className="text-3xl md:text-7xl font-bold tracking-tighter text-black dark:text-white"
           >
-            CREATIVE THAT <span className="text-zinc-500 dark:text-zinc-600">PERFORMS</span>
+            WHAT I <span className="text-zinc-500 dark:text-zinc-600">DO</span>
           </motion.h2>
         </div>
 

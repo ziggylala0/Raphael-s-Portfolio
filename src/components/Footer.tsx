@@ -36,10 +36,10 @@ export default function Footer() {
               whileInView={{ opacity: 1, y: 0 }}
               className="text-4xl md:text-8xl font-bold tracking-tighter text-black dark:text-white mb-10 leading-[0.88]"
             >
-              READY TO <span className="text-[#0891B2] dark:text-[#27CCE0]">SCALE</span> <br /> YOUR BRAND?
+              LET’S <span className="text-[#0891B2] dark:text-[#27CCE0]">WORK</span> <br /> TOGETHER
             </motion.h2>
             <p className="text-zinc-700 dark:text-zinc-300 text-lg md:text-xl font-normal dark:font-light mb-12 max-w-md leading-relaxed">
-              Have a launch, campaign, or rebrand in mind? Let’s build high-converting visuals that set your business apart.
+              Need brand design, video ads, or a website that converts? Reach out directly and let’s get started.
             </p>
             <motion.a 
               href="https://wa.link/d7zv3u" 

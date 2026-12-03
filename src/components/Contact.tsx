@@ -70,17 +70,17 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             className="text-[#0E7490] dark:text-[#27CCE0] text-[10px] uppercase tracking-[0.4em] mb-4 font-semibold"
           >
-            Let’s Scale Your Brand
+            Contact
           </motion.p>
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             className="text-3xl md:text-6xl font-bold tracking-tighter text-black dark:text-white mb-4"
           >
-            START YOUR <span className="text-zinc-500 dark:text-zinc-600">PROJECT</span>
+            START A <span className="text-zinc-500 dark:text-zinc-600">PROJECT</span>
           </motion.h2>
           <p className="text-zinc-700 dark:text-zinc-300 text-sm md:text-base font-normal dark:font-light max-w-lg mx-auto">
-            Share what you’re launching and your target outcome—I’ll respond quickly with a clear creative plan.
+            Tell me what you need designed and your timeline, and I’ll get back to you on WhatsApp.
           </p>
         </div>
 
