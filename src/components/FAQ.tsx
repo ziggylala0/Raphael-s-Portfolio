@@ -1,13 +1,12 @@
-import { useState, useId } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, HelpCircle, MessageCircle, Sparkles, Search, Layers } from 'lucide-react';
-import { faqItems } from '../data';
-import { FAQItem } from '../types';
+import { ChevronDown, HelpCircle, MessageCircle, Sparkles, Search } from 'lucide-react';
+import { faqItems, contactInfo } from '../data';
 
-type CategoryFilter = 'All' | 'General' | 'Process' | 'Deliverables' | 'Pricing';
+type CategoryFilter = 'All' | 'General' | 'Process' | 'Deliverables';
 
 export default function FAQ() {
-  const [openIds, setOpenIds] = useState<string[]>(['services', 'workflow']);
+  const [openIds, setOpenIds] = useState<string[]>(['remote-availability', 'services']);
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -27,7 +26,7 @@ export default function FAQ() {
     setOpenIds([]);
   };
 
-  const categories: CategoryFilter[] = ['All', 'General', 'Process', 'Deliverables', 'Pricing'];
+  const categories: CategoryFilter[] = ['All', 'General', 'Process', 'Deliverables'];
 
   const filteredItems = faqItems.filter(item => {
     const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
@@ -254,16 +253,16 @@ export default function FAQ() {
               <Sparkles className="w-6 h-6" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-black dark:text-white">Have a project in mind?</h3>
+              <h3 className="text-lg font-bold text-black dark:text-white">Have an opportunity or project in mind?</h3>
               <p className="text-xs md:text-sm text-zinc-700 dark:text-zinc-300 font-normal dark:font-light mt-1">
-                Send me a message on WhatsApp for availability, pricing, and next steps.
+                Reach out directly on WhatsApp for remote roles, availability, or project collaborations.
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3 w-full md:w-auto shrink-0">
             <a
-              href="https://wa.link/d7zv3u"
+              href={contactInfo.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest bg-[#27CCE0] text-black hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all duration-300 shadow-md"

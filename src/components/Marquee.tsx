@@ -1,13 +1,14 @@
 import { motion } from 'motion/react';
 
 const words = [
-  'CONVERSION DESIGN',
-  'BRAND AUTHORITY',
-  'AI AD CREATIVE',
-  'VISUAL IDENTITY',
-  'MOTION ADS',
-  'ART DIRECTION',
-  'HIGH-ROI DESIGN',
+  'AI CONTENT CREATION',
+  'VIDEO EDITING',
+  'UGC VIDEO ADS',
+  'GRAPHIC DESIGN',
+  'BRAND IDENTITY',
+  'WEB DESIGN',
+  'CREATIVE DIRECTION',
+  'DIGITAL MARKETING',
 ];
 
 export default function Marquee() {

@@ -17,14 +17,19 @@ async function startServer() {
 
   // API Route for sending emails
   app.post("/api/contact", async (req, res) => {
-    const { name, email, message } = req.body;
+    const { name, email, subject, message } = req.body;
 
-    if (!name || !email || !message) {
-      return res.status(400).json({ error: "Missing required fields" });
+    if (!name || !email || !subject || !message) {
+      return res.status(400).json({ error: "Please fill in all required fields." });
     }
 
-    // Configure transporter
-    // Note: User needs to provide these in the Settings -> Secrets menu
+    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
+      return res.status(503).json({
+        code: "SMTP_NOT_CONFIGURED",
+        error: "Direct email relay is not configured on this server."
+      });
+    }
+
     const transporter = nodemailer.createTransport({
       service: "gmail",
       auth: {
@@ -36,21 +41,19 @@ async function startServer() {
     const mailOptions = {
       from: process.env.EMAIL_USER,
       to: "adamuraphael40@gmail.com",
-      subject: `New Portfolio Message from ${name}`,
+      subject: `[Portfolio Inquiry] ${subject} — from ${name}`,
       text: `
-        Name: ${name}
-        Email: ${email}
-        Message: ${message}
+Name: ${name}
+Email: ${email}
+Subject: ${subject}
+
+Message:
+${message}
       `,
       replyTo: email
     };
 
     try {
-      if (!process.env.EMAIL_USER || !process.env.EMAIL_PASS) {
-        return res.status(500).json({ 
-          error: "Email service not configured. Please add EMAIL_USER and EMAIL_PASS to the Settings -> Secrets menu." 
-        });
-      }
       await transporter.sendMail(mailOptions);
       res.status(200).json({ message: "Email sent successfully" });
     } catch (error: any) {

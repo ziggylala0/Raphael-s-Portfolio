@@ -8,7 +8,7 @@ export default function SocialBar() {
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
-        title: 'Raphael Adamu | Designer & AI Content Creator',
+        title: 'Raphael Adamu | AI Content Creator & Digital Creative Specialist',
         text: 'Check out Raphael Adamu\'s professional portfolio!',
         url: window.location.href,
       }).catch(console.error);
