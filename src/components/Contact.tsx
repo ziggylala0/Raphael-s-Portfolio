@@ -11,6 +11,7 @@ export default function Contact() {
     email: '',
     subject: '',
     message: '',
+    website: '',
   });
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'success'>('idle');
@@ -55,13 +56,19 @@ export default function Contact() {
       if (response.ok) {
         setStatus('success');
         showToast('Message sent successfully!', 'success');
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setFormData({ name: '', email: '', subject: '', message: '', website: '' });
         setTimeout(() => setStatus('idle'), 4000);
         return;
       }
 
       const data = await response.json().catch(() => ({}));
-      if (response.status === 503 || data?.code === 'SMTP_NOT_CONFIGURED') {
+      if (response.status === 429) {
+        setStatus('idle');
+        showToast(
+          data?.error || 'Too many requests. Please wait a few minutes before sending another message.',
+          'error'
+        );
+      } else if (response.status === 503 || data?.code === 'SMTP_NOT_CONFIGURED') {
         const mailtoSubject = encodeURIComponent(`[Portfolio] ${formData.subject} — ${formData.name}`);
         const mailtoBody = encodeURIComponent(
           `Name: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
@@ -189,6 +196,22 @@ export default function Contact() {
             className="lg:col-span-7 bg-zinc-100 dark:bg-zinc-900/35 p-6 sm:p-8 md:p-10 rounded-3xl border border-black/10 dark:border-white/10"
           >
             <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-6" noValidate>
+              {/* Hidden honeypot field to trap automated spam bots */}
+              <div
+                aria-hidden="true"
+                className="absolute -left-[9999px] w-px h-px overflow-hidden opacity-0 pointer-events-none"
+              >
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  type="text"
+                  id="contact-website"
+                  name="website"
+                  value={formData.website}
+                  onChange={handleChange}
+                  tabIndex={-1}
+                  autoComplete="off"
+                />
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <div className="flex justify-between items-center">
